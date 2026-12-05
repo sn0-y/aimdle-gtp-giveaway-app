@@ -1,141 +1,78 @@
 # aimdle-draw
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Router, Elysia, ORPC, and more.
+Giveaway draw for the Game Test Pilot × Aimdle FPS Aim Challenge. Staff sign in with Discord, paste or upload the eligible entrants, and run the draw as minecart races:
 
-## Features
+- More than 100 entrants: a random shortlist of 40, then 5 heats of 8.
+- 100 or fewer: straight to 5 heats.
+- The top 4 of each heat win (20 winners).
 
-- **TypeScript** - For type safety and improved developer experience
-- **TanStack Router** - File-based routing with full type safety
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Shared UI package** - shadcn/ui primitives live in `packages/ui`
-- **Elysia** - Type-safe, high-performance framework
-- **oRPC** - End-to-end type-safe APIs with OpenAPI integration
-- **Bun** - Runtime environment
-- **Drizzle** - TypeScript-first ORM
-- **SQLite/Turso** - Database engine
-- **Authentication** - Better-Auth
-- **Biome** - Linting and formatting
-- **Turborepo** - Optimized monorepo build system
+Every result is picked with `crypto.getRandomValues` before a race starts; the race only plays it out. The draw runs entirely in the browser and is not stored. The server only handles Discord sign-in.
 
-## Getting Started
+Built with [Better-T-Stack](https://better-t-stack.dev): TanStack Router, Elysia on Bun, oRPC, Drizzle with SQLite, Better Auth, Biome and Turborepo.
 
-First, install the dependencies:
+## Discord application
+
+1. Create an application at <https://discord.com/developers/applications>.
+2. OAuth2 → Redirects: add `<API_URL>/api/auth/callback/discord`
+   (local: `http://localhost:3000/api/auth/callback/discord`).
+3. Copy the client ID and client secret.
+
+Sign-in asks for `identify` and `guilds.members.read` only. Anyone who is not a member of `STAFF_GUILD_ID` is refused at sign-in.
+
+## Local development
 
 ```bash
 bun install
 ```
 
-## Database Setup
+`apps/server/.env`:
 
-This project uses SQLite with Drizzle ORM.
-
-1. SQLite stores data in a local file, so no database server is needed. Applying the schema creates the file `DATABASE_URL` points to.
-
-2. Update your `.env` file in the `apps/server` directory with the appropriate connection details if needed.
-
-3. Apply the schema to your database:
-
-```bash
-bun run db:push
+```
+BETTER_AUTH_SECRET=<32+ random characters>
+BETTER_AUTH_URL=http://localhost:3000
+CORS_ORIGIN=http://localhost:3001
+DATABASE_URL=file:../../.data/local.db
+DISCORD_CLIENT_ID=<client id>
+DISCORD_CLIENT_SECRET=<client secret>
 ```
 
-Then, run the development server:
+`apps/web/.env`:
+
+```
+VITE_SERVER_URL=http://localhost:3000
+```
 
 ```bash
 bun run dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the web application.
-The API is running at [http://localhost:3000](http://localhost:3000).
+Web: <http://localhost:3001> · API: <http://localhost:3000>. The server applies database migrations on start.
 
-## UI Customization
+## Deploy on Dokploy
 
-React web apps in this stack share shadcn/ui primitives through `packages/ui`.
+1. Create a **Docker Compose** service from this GitHub repo, compose path `docker-compose.yml`.
+2. Environment:
 
-- Change design tokens and global styles in `packages/ui/src/styles/globals.css`
-- Update shared primitives in `packages/ui/src/components/*`
-- Adjust shadcn aliases or style config in `packages/ui/components.json` and `apps/web/components.json`
+   ```
+   WEB_URL=https://draw.example.com
+   API_URL=https://api.draw.example.com
+   BETTER_AUTH_SECRET=<openssl rand -base64 32>
+   DISCORD_CLIENT_ID=<client id>
+   DISCORD_CLIENT_SECRET=<client secret>
+   # STAFF_GUILD_ID defaults to the GTP staff server
+   ```
 
-### Add more shared components
+3. Domains, both with HTTPS:
+   - `web` service, port 80 → `WEB_URL`
+   - `server` service, port 3000 → `API_URL`
+4. Add `<API_URL>/api/auth/callback/discord` to the Discord app's redirects, then deploy.
 
-Run this from the project root to add more primitives to the shared UI package:
+Keep both domains under the same parent domain (for example `draw.` and `api.draw.`) so the sign-in cookie is not treated as third-party. `API_URL` is baked into the web build, so redeploy after changing it.
 
-```bash
-npx shadcn@latest add accordion dialog popover sheet table -c packages/ui
-```
+## Scripts
 
-Import shared components like this:
-
-```tsx
-import { Button } from "@aimdle-draw/ui/components/button";
-```
-
-### Add app-specific blocks
-
-If you want to add app-specific blocks instead of shared primitives, run the shadcn CLI from `apps/web`.
-
-## Environment Configuration
-
-Each app owns its environment schema in `.env.schema`. Varlock generates `src/env.ts` during installation; run `bun run env:generate` after changing a schema. Commit schemas, and keep secrets in ignored env files or your deployment platform.
-
-Import the generated `ENV` accessor in application code. Shared database and auth packages receive configuration or initialized clients from the application. See [Varlock's monorepo guide](https://varlock.dev/guides/monorepos/).
-
-Bun's automatic env loading is disabled in `bunfig.toml`; the framework integration or server bootstrap loads Varlock. Node deployments must include Varlock and its dependencies alongside the app schema.
-
-Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
-
-## Deployment
-
-### Docker Compose
-
-- Target: web + server
-- Config: `docker-compose.yml` (app Dockerfiles live in `apps/*/Dockerfile`)
-- Build images: bun run docker:build
-- Start: bun run docker:up
-- Logs: bun run docker:logs
-- Stop: bun run docker:down
-
-Environment variables are read from each app's `.env` file (baked into web builds for public variables) and overridden in `docker-compose.yml` for container networking.
-
-Docker Compose uses the local `./.data/local.db` file. Run `bun run db:push` before starting the stack.
-
-For more details, see the guide on [Deploying with Docker Compose](https://www.better-t-stack.dev/docs/guides/docker).
-
-## Git Hooks and Formatting
-
-- Run checks: `bun run check`
-
-## Project Structure
-
-```
-aimdle-draw/
-├── apps/
-│   ├── web/         # Frontend application (React + TanStack Router)
-│   └── server/      # Backend API (Elysia, ORPC)
-├── packages/
-│   ├── ui/          # Shared shadcn/ui components and styles
-│   ├── api/         # API layer / business logic
-│   ├── auth/        # Authentication configuration & logic
-│   └── db/          # Database schema & queries
-```
-
-## Available Scripts
-
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run dev:web`: Start only the web application
-- `bun run dev:server`: Start only the server
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run db:push`: Push schema changes to database
-- `bun run db:generate`: Generate database client/types
-- `bun run db:migrate`: Run database migrations
-- `bun run db:studio`: Open database studio UI
-- `bun run check`: Run Biome formatting and linting
-- `bun run docker:build`: Build the Docker Compose images
-- `bun run docker:up`: Build and start the Docker Compose stack
-- `bun run docker:logs`: Tail logs from the Docker Compose stack
-- `bun run docker:down`: Stop the Docker Compose stack
-
-## Better Auth Schema Generation
-
-After changing auth plugins or schema options, run `bun run auth:generate` from the project root. The script runs the Better Auth CLI through `varlock run` from the owning app directory, loading the auth instance from `src/services.ts`. Review the schema changes, then use your ORM's migration workflow to apply them.
+- `bun run dev`: web and server in watch mode
+- `bun run build`: production build
+- `bun run check-types`: type check
+- `bun run check`: Biome lint and format
+- `bun run db:generate`: new migration after a schema change (run from `packages/db`)
