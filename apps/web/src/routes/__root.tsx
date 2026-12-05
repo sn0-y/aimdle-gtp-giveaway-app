@@ -1,4 +1,4 @@
-import { Toaster } from "@aimdle-draw/ui/components/sonner";
+import { Toaster } from "@aimdle-gtp-giveaway-app/ui/components/sonner";
 import type { QueryClient } from "@tanstack/react-query";
 import {
 	createRootRouteWithContext,

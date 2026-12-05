@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@aimdle-draw/ui/lib/utils";
+import { cn } from "@aimdle-gtp-giveaway-app/ui/lib/utils";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 
 function TooltipProvider({

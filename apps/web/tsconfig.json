@@ -12,7 +12,7 @@
 		"rootDirs": ["."],
 		"paths": {
 			"@/*": ["./src/*"],
-			"@aimdle-draw/ui/*": ["../../packages/ui/src/*"]
+			"@aimdle-gtp-giveaway-app/ui/*": ["../../packages/ui/src/*"]
 		}
 	}
 }

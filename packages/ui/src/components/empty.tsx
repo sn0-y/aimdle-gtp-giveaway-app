@@ -1,4 +1,4 @@
-import { cn } from "@aimdle-draw/ui/lib/utils";
+import { cn } from "@aimdle-gtp-giveaway-app/ui/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 
 function Empty({ className, ...props }: React.ComponentProps<"div">) {

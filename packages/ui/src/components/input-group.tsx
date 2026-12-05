@@ -1,9 +1,9 @@
 "use client";
 
-import { Button } from "@aimdle-draw/ui/components/button";
-import { Input } from "@aimdle-draw/ui/components/input";
-import { Textarea } from "@aimdle-draw/ui/components/textarea";
-import { cn } from "@aimdle-draw/ui/lib/utils";
+import { Button } from "@aimdle-gtp-giveaway-app/ui/components/button";
+import { Input } from "@aimdle-gtp-giveaway-app/ui/components/input";
+import { Textarea } from "@aimdle-gtp-giveaway-app/ui/components/textarea";
+import { cn } from "@aimdle-gtp-giveaway-app/ui/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 

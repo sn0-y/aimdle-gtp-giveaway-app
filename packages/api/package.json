@@ -1,5 +1,5 @@
 {
-	"name": "@aimdle-draw/api",
+	"name": "@aimdle-gtp-giveaway-app/api",
 	"type": "module",
 	"exports": {
 		".": "./src/index.ts",
@@ -10,8 +10,8 @@
 		"check-types": "tsc -b"
 	},
 	"dependencies": {
-		"@aimdle-draw/auth": "workspace:*",
-		"@aimdle-draw/db": "workspace:*",
+		"@aimdle-gtp-giveaway-app/auth": "workspace:*",
+		"@aimdle-gtp-giveaway-app/db": "workspace:*",
 		"@orpc/client": "catalog:",
 		"@orpc/openapi": "catalog:",
 		"@orpc/server": "catalog:",
@@ -19,7 +19,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@aimdle-draw/config": "workspace:*",
+		"@aimdle-gtp-giveaway-app/config": "workspace:*",
 		"typescript": "catalog:"
 	}
 }

@@ -1,4 +1,4 @@
-import { cn } from "@aimdle-draw/ui/lib/utils";
+import { cn } from "@aimdle-gtp-giveaway-app/ui/lib/utils";
 
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
 	return (

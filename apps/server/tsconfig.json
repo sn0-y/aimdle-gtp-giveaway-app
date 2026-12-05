@@ -1,5 +1,5 @@
 {
-	"extends": "@aimdle-draw/config/tsconfig.base.json",
+	"extends": "@aimdle-gtp-giveaway-app/config/tsconfig.base.json",
 	"references": [{ "path": "../../packages/api" }],
 	"compilerOptions": {
 		"noEmit": true,

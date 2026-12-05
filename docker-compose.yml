@@ -1,4 +1,4 @@
-name: aimdle-draw
+name: aimdle-gtp-giveaway-app
 
 # Deployed as a Dokploy "Docker Compose" service from GitHub.
 # Set the variables below in Dokploy (Environment tab); Dokploy writes them to .env for substitution.

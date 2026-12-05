@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@aimdle-draw/ui/components/button";
-import { cn } from "@aimdle-draw/ui/lib/utils";
+import { Button } from "@aimdle-gtp-giveaway-app/ui/components/button";
+import { cn } from "@aimdle-gtp-giveaway-app/ui/lib/utils";
 import {
 	MessageScroller as MessageScrollerPrimitive,
 	useMessageScroller,
