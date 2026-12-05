@@ -1,0 +1,3 @@
+{
+  "extends": "@aimdle-draw/config/tsconfig.base.json"
+}
