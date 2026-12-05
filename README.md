@@ -34,6 +34,7 @@ CORS_ORIGIN=http://localhost:3001
 DATABASE_URL=file:../../.data/local.db
 DISCORD_CLIENT_ID=<client id>
 DISCORD_CLIENT_SECRET=<client secret>
+STAFF_GUILD_ID=<Discord server ID>
 ```
 
 `apps/web/.env`:
@@ -54,12 +55,12 @@ Web: <http://localhost:3001> · API: <http://localhost:3000>. The server applies
 2. Environment:
 
    ```
-   WEB_URL=https://draw.example.com
-   API_URL=https://api.draw.example.com
+   WEB_URL=https://aimdle-draw.gtp.sn0-y.moe
+   API_URL=https://api.aimdle-draw.gtp.sn0-y.moe
    BETTER_AUTH_SECRET=<openssl rand -base64 32>
    DISCORD_CLIENT_ID=<client id>
    DISCORD_CLIENT_SECRET=<client secret>
-   # STAFF_GUILD_ID defaults to the GTP staff server
+   STAFF_GUILD_ID=<Discord server ID>
    ```
 
 3. Domains, both with HTTPS:
@@ -67,7 +68,7 @@ Web: <http://localhost:3001> · API: <http://localhost:3000>. The server applies
    - `server` service, port 3000 → `API_URL`
 4. Add `<API_URL>/api/auth/callback/discord` to the Discord app's redirects, then deploy.
 
-Keep both domains under the same parent domain (for example `draw.` and `api.draw.`) so the sign-in cookie is not treated as third-party. `API_URL` is baked into the web build, so redeploy after changing it.
+Keep both domains under the same parent domain (as above) so the sign-in cookie is not treated as third-party. `API_URL` is baked into the web build, so redeploy after changing it.
 
 ## Scripts
 

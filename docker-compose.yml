@@ -7,7 +7,7 @@ name: aimdle-draw
 #   BETTER_AUTH_SECRET      32+ random characters (openssl rand -base64 32)
 #   DISCORD_CLIENT_ID       from the Discord Developer Portal
 #   DISCORD_CLIENT_SECRET   from the Discord Developer Portal
-#   STAFF_GUILD_ID          optional, defaults to the GTP staff server
+#   STAFF_GUILD_ID          Discord server ID whose members may sign in
 
 services:
   web:
@@ -44,7 +44,7 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
       DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:?set DISCORD_CLIENT_ID}
       DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:?set DISCORD_CLIENT_SECRET}
-      STAFF_GUILD_ID: ${STAFF_GUILD_ID:-1513072937404600450}
+      STAFF_GUILD_ID: ${STAFF_GUILD_ID:?set STAFF_GUILD_ID}
       DATABASE_URL: file:/data/local.db
     healthcheck:
       test:
