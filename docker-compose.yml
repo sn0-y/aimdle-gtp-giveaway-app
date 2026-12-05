@@ -1,21 +1,24 @@
 name: aimdle-draw
 
+# Deployed as a Dokploy "Docker Compose" service from GitHub.
+# Set the variables below in Dokploy (Environment tab); Dokploy writes them to .env for substitution.
+#   WEB_URL                 public URL of the web app, e.g. https://draw.example.com
+#   API_URL                 public URL of the server, e.g. https://api.draw.example.com
+#   BETTER_AUTH_SECRET      32+ random characters (openssl rand -base64 32)
+#   DISCORD_CLIENT_ID       from the Discord Developer Portal
+#   DISCORD_CLIENT_SECRET   from the Discord Developer Portal
+#   STAFF_GUILD_ID          optional, defaults to the GTP staff server
+
 services:
   web:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-      secrets:
-        - web_env
-        - server_env
       args:
-        VITE_SERVER_URL: http://localhost:3000
+        VITE_SERVER_URL: ${API_URL:?set API_URL}
     init: true
-    ports:
-      - "3001:80"
-    env_file:
-      - path: apps/web/.env
-        required: false
+    expose:
+      - "80"
     depends_on:
       server:
         condition: service_healthy
@@ -31,17 +34,17 @@ services:
     build:
       context: .
       dockerfile: apps/server/Dockerfile
-      secrets:
-        - web_env
-        - server_env
     init: true
-    ports:
-      - "3000:3000"
-    env_file:
-      - path: apps/server/.env
-        required: false
+    expose:
+      - "3000"
     environment:
-      CORS_ORIGIN: http://localhost:3001
+      NODE_ENV: production
+      BETTER_AUTH_URL: ${API_URL:?set API_URL}
+      CORS_ORIGIN: ${WEB_URL:?set WEB_URL}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:?set DISCORD_CLIENT_ID}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:?set DISCORD_CLIENT_SECRET}
+      STAFF_GUILD_ID: ${STAFF_GUILD_ID:-1513072937404600450}
       DATABASE_URL: file:/data/local.db
     healthcheck:
       test:
@@ -55,17 +58,10 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    # Only sign-in sessions live here; draws stay in the browser.
     volumes:
-      - type: bind
-        source: ./.data
-        target: /data
-        bind:
-          create_host_path: false
+      - auth-data:/data
     restart: unless-stopped
 
-# BuildKit makes these available only while install/build commands run.
-secrets:
-  web_env:
-    file: apps/web/.env
-  server_env:
-    file: apps/server/.env
+volumes:
+  auth-data:

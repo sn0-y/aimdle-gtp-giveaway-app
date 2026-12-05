@@ -11,6 +11,8 @@ FROM oven/bun:1 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app /app
+# The auth database volume mounts here; give it to the unprivileged user.
+RUN mkdir -p /data && chown bun:bun /data
 
 EXPOSE 3000
 
