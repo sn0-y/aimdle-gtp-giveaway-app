@@ -1,5 +1,5 @@
 {
-	"name": "aimdle-draw",
+	"name": "aimdle-gtp-giveaway-app",
 	"private": true,
 	"workspaces": {
 		"packages": [
@@ -35,10 +35,10 @@
 		"check-types": "turbo run check-types",
 		"dev:web": "turbo run dev -F web --",
 		"dev:server": "turbo run dev -F server --",
-		"db:push": "turbo run db:push -F @aimdle-draw/db --",
-		"db:studio": "turbo run db:studio -F @aimdle-draw/db --",
-		"db:generate": "turbo run db:generate -F @aimdle-draw/db --",
-		"db:migrate": "turbo run db:migrate -F @aimdle-draw/db --",
+		"db:push": "turbo run db:push -F @aimdle-gtp-giveaway-app/db --",
+		"db:studio": "turbo run db:studio -F @aimdle-gtp-giveaway-app/db --",
+		"db:generate": "turbo run db:generate -F @aimdle-gtp-giveaway-app/db --",
+		"db:migrate": "turbo run db:migrate -F @aimdle-gtp-giveaway-app/db --",
 		"docker:build": "docker compose build",
 		"docker:up": "docker compose up -d --build",
 		"docker:down": "docker compose down",
@@ -52,7 +52,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@aimdle-draw/config": "workspace:*",
+		"@aimdle-gtp-giveaway-app/config": "workspace:*",
 		"@biomejs/biome": "^2.6.7",
 		"@types/bun": "catalog:",
 		"turbo": "^2.11.11",

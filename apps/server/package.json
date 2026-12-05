@@ -12,9 +12,9 @@
 		"auth:generate": "varlock run -- bun x auth@latest generate --config src/services.ts --output ../../packages/db/src/schema/auth.ts --yes"
 	},
 	"dependencies": {
-		"@aimdle-draw/api": "workspace:*",
-		"@aimdle-draw/auth": "workspace:*",
-		"@aimdle-draw/db": "workspace:*",
+		"@aimdle-gtp-giveaway-app/api": "workspace:*",
+		"@aimdle-gtp-giveaway-app/auth": "workspace:*",
+		"@aimdle-gtp-giveaway-app/db": "workspace:*",
 		"@elysiajs/cors": "^1.4.3",
 		"@orpc/openapi": "catalog:",
 		"@orpc/server": "catalog:",
@@ -27,7 +27,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@aimdle-draw/config": "workspace:*",
+		"@aimdle-gtp-giveaway-app/config": "workspace:*",
 		"@types/bun": "catalog:",
 		"tsdown": "^0.23.7",
 		"typescript": "catalog:"

@@ -1,5 +1,5 @@
 {
-	"name": "@aimdle-draw/auth",
+	"name": "@aimdle-gtp-giveaway-app/auth",
 	"type": "module",
 	"exports": {
 		".": "./src/index.ts",
@@ -10,7 +10,7 @@
 		"check-types": "tsc -b"
 	},
 	"dependencies": {
-		"@aimdle-draw/db": "workspace:*",
+		"@aimdle-gtp-giveaway-app/db": "workspace:*",
 		"@better-auth/core": "1.7.29",
 		"@better-auth/drizzle-adapter": "1.7.29",
 		"better-auth": "catalog:",
@@ -18,7 +18,7 @@
 		"zod": "catalog:"
 	},
 	"devDependencies": {
-		"@aimdle-draw/config": "workspace:*",
+		"@aimdle-gtp-giveaway-app/config": "workspace:*",
 		"typescript": "catalog:"
 	}
 }

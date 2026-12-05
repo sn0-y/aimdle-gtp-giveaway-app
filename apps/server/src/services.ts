@@ -1,5 +1,5 @@
-import { createAuth } from "@aimdle-draw/auth";
-import { createDb } from "@aimdle-draw/db";
+import { createAuth } from "@aimdle-gtp-giveaway-app/auth";
+import { createDb } from "@aimdle-gtp-giveaway-app/db";
 
 import { ENV } from "./env.server";
 

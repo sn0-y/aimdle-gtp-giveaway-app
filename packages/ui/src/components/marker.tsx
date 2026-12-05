@@ -1,4 +1,4 @@
-import { cn } from "@aimdle-draw/ui/lib/utils";
+import { cn } from "@aimdle-gtp-giveaway-app/ui/lib/utils";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";

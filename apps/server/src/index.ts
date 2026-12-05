@@ -1,5 +1,5 @@
-import { appRouter } from "@aimdle-draw/api/routers/index";
-import { migrate } from "@aimdle-draw/db";
+import { appRouter } from "@aimdle-gtp-giveaway-app/api/routers/index";
+import { migrate } from "@aimdle-gtp-giveaway-app/db";
 import { cors } from "@elysiajs/cors";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { OpenAPIReferencePlugin } from "@orpc/openapi/plugins";

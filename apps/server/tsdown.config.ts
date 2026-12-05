@@ -6,6 +6,6 @@ export default defineConfig({
 	outDir: "./dist",
 	clean: true,
 	deps: {
-		alwaysBundle: [/@aimdle-draw\/.*/],
+		alwaysBundle: [/@aimdle-gtp-giveaway-app\/.*/],
 	},
 });

@@ -1,11 +1,11 @@
 {
-	"extends": "@aimdle-draw/config/tsconfig.base.json",
+	"extends": "@aimdle-gtp-giveaway-app/config/tsconfig.base.json",
 	"compilerOptions": {
 		"jsx": "react-jsx",
 		"lib": ["ESNext", "DOM", "DOM.Iterable"],
 		"types": [],
 		"paths": {
-			"@aimdle-draw/ui/*": ["./src/*"]
+			"@aimdle-gtp-giveaway-app/ui/*": ["./src/*"]
 		}
 	},
 	"include": ["src/**/*.ts", "src/**/*.tsx"],

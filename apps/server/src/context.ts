@@ -1,4 +1,4 @@
-import type { Context as ApiContext } from "@aimdle-draw/api/context";
+import type { Context as ApiContext } from "@aimdle-gtp-giveaway-app/api/context";
 import type { Context as ElysiaContext } from "elysia";
 import { auth, db } from "./services";
 

@@ -1,5 +1,5 @@
-import type { Database } from "@aimdle-draw/db";
-import * as schema from "@aimdle-draw/db/schema/auth";
+import type { Database } from "@aimdle-gtp-giveaway-app/db";
+import * as schema from "@aimdle-gtp-giveaway-app/db/schema/auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
 import type { DiscordProfile } from "better-auth/social-providers";

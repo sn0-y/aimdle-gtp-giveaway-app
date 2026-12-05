@@ -12,11 +12,11 @@
 	},
 	"iconLibrary": "lucide",
 	"aliases": {
-		"components": "@aimdle-draw/ui/components",
-		"utils": "@aimdle-draw/ui/lib/utils",
-		"hooks": "@aimdle-draw/ui/hooks",
-		"lib": "@aimdle-draw/ui/lib",
-		"ui": "@aimdle-draw/ui/components"
+		"components": "@aimdle-gtp-giveaway-app/ui/components",
+		"utils": "@aimdle-gtp-giveaway-app/ui/lib/utils",
+		"hooks": "@aimdle-gtp-giveaway-app/ui/hooks",
+		"lib": "@aimdle-gtp-giveaway-app/ui/lib",
+		"ui": "@aimdle-gtp-giveaway-app/ui/components"
 	},
 	"menuColor": "default",
 	"menuAccent": "subtle",
