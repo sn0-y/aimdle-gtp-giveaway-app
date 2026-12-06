@@ -18,7 +18,7 @@ import {
 	type RacePlan,
 	ranking,
 	sampleText,
-	shuffle,
+	weightedShortlist,
 } from "./engine";
 import { type RaceFx, RaceView } from "./race-view";
 
@@ -116,9 +116,7 @@ export function DrawApp({ config = DEFAULT_CONFIG }: { config?: DrawConfig }) {
 
 	// ---------- Shortlist ----------
 	const runShortlist = () => {
-		const idx = shuffle(entrants.map((_, i) => i));
-		const keep = idx.slice(0, cfg.shortlistSize);
-		const cut = idx.slice(cfg.shortlistSize);
+		const { keep, cut } = weightedShortlist(entrants, cfg.shortlistSize);
 		let a = entrants.map(() => true);
 		setAlive(a);
 		setPhase("shortlisting");
@@ -389,8 +387,10 @@ export function DrawApp({ config = DEFAULT_CONFIG }: { config?: DrawConfig }) {
 	};
 
 	const downloadCsv = () => {
-		const rows = ["place,username,discord_id"].concat(
-			winners.map((w, i) => `${i + 1},"${w.name.replace(/"/g, '""')}",${w.id}`),
+		const rows = ["place,username,discord_id,days"].concat(
+			winners.map(
+				(w, i) => `${i + 1},"${w.name.replace(/"/g, '""')}",${w.id},${w.days}`,
+			),
 		);
 		const url = URL.createObjectURL(
 			new Blob([rows.join("\n")], { type: "text/csv" }),
@@ -483,7 +483,7 @@ function UploadScreen({
 	cfg: DrawConfig;
 	text: string;
 	fileNote: string;
-	parsed: { list: Entrant[]; dups: number };
+	parsed: { list: Entrant[]; merged: number; tickets: number };
 	onText: (v: string) => void;
 	onFile: (name: string, content: string) => void;
 	onSample: () => void;
@@ -494,7 +494,7 @@ function UploadScreen({
 	const note = !enough
 		? `Needs ${cfg.winners} or more`
 		: needsShortlist(cfg, n)
-			? `Shortlist of ${cfg.shortlistSize} · ${cfg.heats} heats`
+			? `Weighted shortlist of ${cfg.shortlistSize} · ${cfg.heats} heats`
 			: `${cfg.heats} heats`;
 
 	return (
@@ -527,14 +527,17 @@ function UploadScreen({
 					className="meta"
 					style={{ color: "var(--fog)" }}
 				>
-					One per line: username, user ID
+					One per line: username, user ID, days checked in. Repeated names are
+					added up.
 				</label>
 				<textarea
 					id="entrants"
 					className="entrants"
 					value={text}
 					onChange={(e) => onText(e.target.value)}
-					placeholder={"snowy, 123456789012345678\nkiara, 234567890123456789"}
+					placeholder={
+						"snowy, 123456789012345678, 5\nkiara, 234567890123456789, 2"
+					}
 				/>
 				<div style={{ display: "flex", alignItems: "center", gap: 12 }}>
 					<label className="btn" style={{ cursor: "pointer" }}>
@@ -579,8 +582,10 @@ function UploadScreen({
 						className="tile"
 						style={{ background: "var(--bg2)", padding: 16 }}
 					>
-						<b style={{ fontSize: 34 }}>{parsed.dups}</b>
-						<span style={{ color: "var(--muted)" }}>duplicates removed</span>
+						<b style={{ fontSize: 34 }}>
+							{parsed.tickets.toLocaleString("en-US")}
+						</b>
+						<span style={{ color: "var(--muted)" }}>check-in days</span>
 					</div>
 					<div
 						className="tile"
@@ -613,7 +618,9 @@ function UploadScreen({
 											fontSize: 15,
 										}}
 									>
-										<span style={{ fontWeight: 600 }}>{p.name}</span>
+										<span style={{ fontWeight: 600, flex: 1, minWidth: 0 }}>
+											{p.name}
+										</span>
 										<span
 											style={{
 												color: "var(--muted)",
@@ -621,6 +628,17 @@ function UploadScreen({
 											}}
 										>
 											{p.id || "no ID"}
+										</span>
+										<span
+											style={{
+												flex: "none",
+												width: 64,
+												textAlign: "right",
+												fontWeight: 600,
+												color: "var(--fog)",
+											}}
+										>
+											{p.days} {p.days === 1 ? "day" : "days"}
 										</span>
 									</li>
 								))}
