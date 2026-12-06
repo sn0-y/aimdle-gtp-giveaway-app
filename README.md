@@ -8,17 +8,17 @@ The winner draw for the **Game Test Pilot × aimdle $2,000 FPS Aim Challenge**. 
 
 ## How the draw works
 
-| Step         | What happens                                                                   |
-| ------------ | ------------------------------------------------------------------------------ |
-| 1. Sign in   | Discord login. Only members of the configured staff server get in.             |
-| 2. Entrants  | Paste a list or upload a CSV (`username, discord_id`). Duplicates are removed. |
-| 3. Shortlist | Over 100 entrants only: the pool is cut to a random 40.                        |
-| 4. Heats     | 5 minecart heats. The top 4 of each heat win, 20 in total.                     |
-| 5. Results   | Copy the list as Discord mentions, or download a CSV.                          |
+| Step         | What happens                                                                                                                                        |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Sign in   | Discord login. Only members of the configured staff server get in.                                                                                  |
+| 2. Entrants  | Paste a list or upload a CSV (`username, discord_id, days`). Repeated rows for one person are added up, so a one-row-per-check-in export works too. |
+| 3. Shortlist | The pool is cut to 40, weighted by check-ins: one ticket per day checked in.                                                                        |
+| 4. Heats     | 5 minecart heats. The top 4 of each heat win, 20 in total.                                                                                          |
+| 5. Results   | Copy the list as Discord mentions, or download a CSV.                                                                                               |
 
 Each heat has a countdown, race phases, a live order board, commentary, skill pop-ups and a slow-motion photo finish. Every cart has a colour and a racing personality (Front runner, Closer, Stalker, Steady or Wildcard) that shapes how it moves.
 
-**Fairness.** The shortlist and every finishing order are picked with `crypto.getRandomValues` before anything moves on screen. Personalities only change how a cart reaches its spot, never which spot it gets. If a winner turns out to be ineligible, **Not eligible** passes the spot to the next cart that finished in the same heat.
+**Fairness.** The shortlist and every finishing order are picked with `crypto.getRandomValues` before anything moves on screen. The shortlist is a weighted draw without replacement (Efraimidis–Spirakis): like pulling tickets from a hat, one ticket per check-in day, until 40 different people are out. Inside the 40, everyone has the same 50% chance in their heat. Personalities only change how a cart reaches its spot, never which spot it gets. If a winner turns out to be ineligible, **Not eligible** passes the spot to the next cart that finished in the same heat.
 
 **Privacy.** The draw runs entirely in the browser and nothing about it is stored. The server only handles sign-in.
 
