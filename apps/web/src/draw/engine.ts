@@ -1,7 +1,8 @@
 // Draw logic. Every random pick uses crypto.getRandomValues; the race animation only
 // plays out a finishing order that is decided before the race starts.
 
-export type Entrant = { name: string; id: string };
+/** `days` is how many days the entrant checked in: one shortlist ticket per day. */
+export type Entrant = { name: string; id: string; days: number };
 
 export type Persona = {
 	name: string;
@@ -63,7 +64,6 @@ export type Heat = {
 export type DrawConfig = {
 	winners: number;
 	heats: number;
-	shortlistOver: number;
 	shortlistSize: number;
 	raceSeconds: number;
 };
@@ -71,7 +71,6 @@ export type DrawConfig = {
 export const DEFAULT_CONFIG: DrawConfig = {
 	winners: 20,
 	heats: 5,
-	shortlistOver: 100,
 	shortlistSize: 40,
 	raceSeconds: 20,
 };
@@ -104,11 +103,16 @@ export function ordinal(n: number) {
 	return n + (s[(v - 20) % 10] ?? s[v] ?? s[0]);
 }
 
+/**
+ * Reads `username, discord_id, days` lines (ID and days optional).
+ * A person listed on several rows is merged and their days are added up,
+ * so an export with one row per check-in works too: each row without a
+ * days value counts as one day.
+ */
 export function parseEntrants(text: string) {
 	const lines = text.split(/\r?\n/);
-	const seen = new Set<string>();
-	const list: Entrant[] = [];
-	let dups = 0;
+	const byKey = new Map<string, Entrant>();
+	let merged = 0;
 	lines.forEach((raw, i) => {
 		const line = raw.trim();
 		if (!line) return;
@@ -117,17 +121,22 @@ export function parseEntrants(text: string) {
 			.map((p) => p.trim().replace(/^"|"$/g, ""));
 		const name = parts[0] ?? "";
 		const id = (parts[1] ?? "").replace(/\D/g, "");
+		const daysRaw = Number.parseInt(parts[2] ?? "", 10);
 		if (i === 0 && /user|name/i.test(name) && !id) return;
 		if (!name) return;
+		const days = Number.isFinite(daysRaw) && daysRaw > 0 ? daysRaw : 1;
 		const k = id || name.toLowerCase();
-		if (seen.has(k)) {
-			dups++;
+		const existing = byKey.get(k);
+		if (existing) {
+			existing.days += days;
+			merged++;
 			return;
 		}
-		seen.add(k);
-		list.push({ name, id });
+		byKey.set(k, { name, id, days });
 	});
-	return { list, dups };
+	const list = [...byKey.values()];
+	const tickets = list.reduce((sum, e) => sum + e.days, 0);
+	return { list, merged, tickets };
 }
 
 export function perHeat(cfg: DrawConfig, i: number) {
@@ -137,7 +146,26 @@ export function perHeat(cfg: DrawConfig, i: number) {
 }
 
 export function needsShortlist(cfg: DrawConfig, n: number) {
-	return n > cfg.shortlistOver;
+	return n > cfg.shortlistSize;
+}
+
+/**
+ * Weighted random sample without replacement (Efraimidis–Spirakis):
+ * each entrant gets the key u^(1/days) with u uniform in (0, 1], and the
+ * `size` highest keys are kept. This is the same as drawing tickets from a hat
+ * one at a time, where each entrant holds one ticket per check-in day and their
+ * other tickets are removed once they are picked.
+ * Returns the kept indexes, then the cut indexes in random order.
+ */
+export function weightedShortlist(list: Entrant[], size: number) {
+	const keyed = list.map((e, i) => {
+		const u = 1 - rand01();
+		return { i, k: Math.log(u) / Math.max(1, e.days) };
+	});
+	keyed.sort((a, b) => b.k - a.k);
+	const keep = keyed.slice(0, size).map((x) => x.i);
+	const cut = shuffle(keyed.slice(size).map((x) => x.i));
+	return { keep, cut };
 }
 
 export function makeHeats(cfg: DrawConfig, list: Entrant[]): Heat[] {
@@ -329,10 +357,10 @@ export function sampleText(n = 140) {
 		"drift",
 		"ember",
 	];
-	const out = ["username,discord_id"];
+	const out = ["username,discord_id,days"];
 	for (let i = 0; i < n; i++)
 		out.push(
-			`sample_${first[i % 20]}${Math.floor(i / 20) + 1},100000000000${100000 + i}`,
+			`sample_${first[i % 20]}${Math.floor(i / 20) + 1},100000000000${100000 + i},${1 + rand(6)}`,
 		);
 	return out.join("\n");
 }

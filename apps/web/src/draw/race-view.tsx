@@ -86,7 +86,7 @@ export function RaceView(props: Props) {
 	let act: (() => void) | undefined;
 	if (phase === "pool") {
 		actLabel = "Draw the shortlist";
-		actSub = `${entrants.length.toLocaleString("en-US")} entrants down to ${cfg.shortlistSize}`;
+		actSub = `${entrants.length.toLocaleString("en-US")} entrants down to ${cfg.shortlistSize}, weighted by check-ins`;
 		act = props.onShortlist;
 	} else if (phase === "shortlisting") {
 		actLabel = "Drawing the shortlist";
@@ -238,6 +238,9 @@ function Pool({
 						}}
 					>
 						{e.name}
+						{e.days > 1 ? (
+							<b style={{ marginLeft: 5, opacity: 0.7 }}>×{e.days}</b>
+						) : null}
 					</span>
 				);
 			})}
